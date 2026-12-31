@@ -32,7 +32,7 @@ theorem solution : ScalarDecay.Problem := by
     exact (mul_eq_zero.mp h).resolve_left (sub_pos.mpr ha2).ne'
   rw [zero] at lim
   have habs : Tendsto (fun k => |x k|) atTop (nhds 0) := by
-    simpa only [V, Real.sqrt_sq_eq_abs, Real.sqrt_zero] using
+    simpa only [Function.comp_def, V, Real.sqrt_sq_eq_abs, Real.sqrt_zero] using
       (Real.continuous_sqrt.continuousAt.tendsto.comp lim :
         Tendsto (fun k => Real.sqrt (V k)) atTop (nhds (Real.sqrt 0)))
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le
